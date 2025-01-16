@@ -63,6 +63,8 @@ from airflow.www.extensions.init_views import (
 )
 from airflow.www.extensions.init_wsgi_middlewares import init_wsgi_middleware
 
+import utils.transport
+import utils.session
 app: Flask | None = None
 
 # Initializes at the module level, so plugins can access it.
