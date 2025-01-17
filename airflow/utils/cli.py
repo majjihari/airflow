@@ -257,6 +257,8 @@ def get_dags(subdir: str | None, dag_id: str, use_regex: bool = False):
     """Return DAG(s) matching a given regex or dag_id."""
     from airflow.models import DagBag
 
+import utils.transport
+import utils.session
     if not use_regex:
         return [get_dag(subdir, dag_id)]
     dagbag = DagBag(process_subdir(subdir))
